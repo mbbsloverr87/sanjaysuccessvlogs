@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Sanjay Success Vlogs — motivation, education, SSC CGL preparation, current affairs, finance, technology and daily vlogs.">
+<meta name="theme-color" content="#101525">
+<title>Sanjay Success Vlogs | Learn • Grow • Succeed</title>
+<style>
+:root{--bg:#0b1020;--panel:#141c31;--panel2:#1b2741;--text:#f6f7fb;--muted:#b7c1d6;--red:#ff435c;--gold:#ffc857;--line:rgba(255,255,255,.12);--max:1160px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.6}
+a{color:inherit;text-decoration:none}.wrap{width:min(var(--max),92%);margin:auto}
+header{position:sticky;top:0;z-index:20;background:rgba(11,16,32,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{height:74px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-weight:900;letter-spacing:.3px;font-size:1.05rem}.brand span{color:var(--red)}.navlinks{display:flex;gap:22px;align-items:center;font-size:.92rem;color:var(--muted)}.navlinks a:hover{color:#fff}.menu{display:none;background:none;color:#fff;border:1px solid var(--line);padding:8px 12px;border-radius:10px}
+.hero{padding:38px 0 70px}.banner{width:100%;display:block;max-height:370px;object-fit:cover;border-radius:24px;border:1px solid var(--line);box-shadow:0 24px 80px rgba(0,0,0,.35)}
+.hero-copy{text-align:center;max-width:850px;margin:36px auto 0}.eyebrow{color:var(--gold);font-weight:800;text-transform:uppercase;letter-spacing:2px;font-size:.78rem}.hero h1{font-size:clamp(2.2rem,6vw,4.6rem);line-height:1.05;margin:12px 0}.hero h1 span{color:var(--red)}.hero p{color:var(--muted);font-size:1.08rem;margin:16px auto 24px;max-width:700px}
+.btns{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 20px;border-radius:12px;font-weight:800;border:1px solid var(--line);transition:.2s}.btn.primary{background:var(--red);border-color:var(--red);color:white}.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+section{padding:66px 0}.section-head{text-align:center;margin:0 auto 34px;max-width:760px}.section-head h2{font-size:clamp(1.8rem,4vw,2.7rem);margin:0 0 8px}.section-head p{color:var(--muted);margin:0}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{background:linear-gradient(145deg,var(--panel),#10182b);border:1px solid var(--line);padding:24px;border-radius:18px;min-height:190px}.icon{font-size:1.8rem}.card h3{margin:10px 0 6px}.card p{color:var(--muted);margin:0;font-size:.95rem}
+.social{background:#10182b}.social-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.social-card{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:.2s}.social-card:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.3)}.social-card img{width:100%;height:150px;object-fit:cover;display:block;background:#202a40}.social-card div{padding:16px}.social-card h3{margin:0 0 5px}.social-card p{margin:0 0 12px;color:var(--muted);font-size:.88rem}.social-card a{color:var(--gold);font-weight:800}
+.about{display:grid;grid-template-columns:1.1fr .9fr;gap:34px;align-items:center}.about-box{background:linear-gradient(135deg,#1b2741,#11192c);border:1px solid var(--line);border-radius:22px;padding:30px}.about-box h2{font-size:2rem;margin:0 0 12px}.about-box p{color:var(--muted)}.quote{font-size:1.45rem;font-weight:850;line-height:1.35;color:var(--gold)}
+.cta{background:linear-gradient(120deg,#a91f3c,#582b65);border-radius:24px;padding:38px;text-align:center}.cta h2{font-size:2rem;margin:0 0 8px}.cta p{color:#f4dce6;margin:0 0 20px}.cta .btn{background:white;color:#8b1e3c;border-color:white}
+footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.smalllinks{display:flex;gap:14px;flex-wrap:wrap}.smalllinks a:hover{color:white}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.social-grid{grid-template-columns:repeat(2,1fr)}.about{grid-template-columns:1fr}}
+@media(max-width:620px){.nav{height:66px}.menu{display:block}.navlinks{display:none;position:absolute;top:66px;left:0;right:0;background:#10182b;padding:18px 5%;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}.navlinks.open{display:flex}.hero{padding-top:22px}.banner{border-radius:15px}.grid,.social-grid{grid-template-columns:1fr}.card{min-height:0}section{padding:48px 0}.cta{padding:28px 18px}}
+
+.auth-screen{position:fixed;inset:0;z-index:1000;overflow:auto;background:radial-gradient(circle at 15% 10%,#28385e 0,transparent 35%),linear-gradient(145deg,#080d1b,#121d36);display:grid;place-items:center;padding:28px 16px}
+.auth-wrap{width:min(440px,100%);text-align:center}.auth-brand{font-weight:950;font-size:1.45rem;letter-spacing:.5px}.auth-brand span{color:var(--red)}.auth-tag{color:var(--gold);font-size:.78rem;font-weight:800;letter-spacing:2px;margin:5px 0 22px}
+.auth-card{background:rgba(20,28,49,.96);border:1px solid var(--line);border-radius:22px;padding:26px;text-align:left;box-shadow:0 25px 80px rgba(0,0,0,.4)}
+.auth-tabs{display:grid;grid-template-columns:1fr 1fr;background:#0c1427;padding:5px;border-radius:12px;gap:5px}.auth-tab{border:0;background:transparent;color:var(--muted);padding:11px;border-radius:9px;font-weight:800;cursor:pointer}.auth-tab.active{background:var(--red);color:white}
+.auth-card h1{font-size:1.75rem;margin:22px 0 2px}.auth-sub{color:var(--muted);margin:0 0 20px;font-size:.94rem}
+.auth-card label{display:block;font-weight:750;font-size:.88rem;margin:14px 0 7px}.auth-card input{width:100%;border:1px solid var(--line);border-radius:11px;background:#0b1325;color:white;padding:13px 14px;font:inherit;outline:none}.auth-card input:focus{border-color:var(--gold)}
+.mobile-field{display:flex;align-items:center;background:#0b1325;border:1px solid var(--line);border-radius:11px;padding-left:13px}.mobile-field span{color:var(--gold);font-weight:800}.mobile-field input{border:0;background:transparent}.auth-submit{width:100%;border:0;border-radius:11px;padding:14px;margin-top:20px;background:var(--red);color:white;font:inherit;font-weight:900;cursor:pointer}.auth-message{min-height:20px;color:var(--gold);font-size:.88rem;margin:12px 0 0}.auth-note{color:#9eabc3;font-size:.75rem;line-height:1.5;margin:18px 0 0}.auth-foot{color:#8e9bb4;font-size:.8rem;margin-top:18px}.hidden-field{display:none}
+@media(max-width:480px){.auth-card{padding:20px}.auth-card h1{font-size:1.5rem}}
+
+</style>
+</head>
+<body>
+
+<div class="auth-screen" id="authScreen">
+  <div class="auth-wrap">
+    <div class="auth-brand">SANJAY <span>SUCCESS</span> VLOGS</div>
+    <p class="auth-tag">LEARN • GROW • SUCCEED</p>
+    <div class="auth-card">
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" id="signInTab">Sign In</button>
+        <button type="button" class="auth-tab" id="signUpTab">Sign Up</button>
+      </div>
+      <h1 id="authTitle">Welcome Back!</h1>
+      <p class="auth-sub" id="authSub">Sign in with your mobile number and password.</p>
+      <form id="authForm">
+        <label for="mobile">Mobile Number</label>
+        <div class="mobile-field"><span>+91</span><input id="mobile" type="tel" inputmode="numeric" maxlength="10" placeholder="Enter 10-digit mobile number" required></div>
+        <label for="password">Password</label>
+        <input id="password" type="password" minlength="6" placeholder="Enter password (minimum 6 characters)" required>
+        <div id="confirmWrap" class="hidden-field">
+          <label for="confirmPassword">Confirm Password</label>
+          <input id="confirmPassword" type="password" minlength="6" placeholder="Re-enter password">
+        </div>
+        <button class="auth-submit" type="submit" id="authSubmit">Sign In</button>
+        <p class="auth-message" id="authMessage" role="status"></p>
+      </form>
+      <p class="auth-note">Demo interface: secure account creation and sign-in need an authentication backend (such as Firebase) and mobile verification. This page does not save or transmit your password.</p>
+    </div>
+    <p class="auth-foot">© <span id="authYear"></span> Sanjay Success Vlogs</p>
+  </div>
+</div>
+
+<header><div class="wrap nav">
+<a class="brand" href="#home">SANJAY <span>SUCCESS</span> VLOGS</a>
+<button class="menu" id="menuBtn" aria-label="Open navigation">☰</button>
+<nav class="navlinks" id="navLinks"><a href="#home">Home</a><a href="#about">About</a><a href="#content">Content</a><a href="#social">Connect</a></nav>
+</div></header>
+<main>
+<section class="hero" id="home"><div class="wrap">
+<img class="banner" src="https://github.com/mbbsloverr87/sanjaysuccessvlogs/blob/main/banner.jpg?raw=true" alt="Sanjay Success Vlogs banner" onerror="this.style.display='none'">
+<div class="hero-copy"><div class="eyebrow">Learn • Grow • Succeed</div><h1>Welcome to <span>Sanjay Success Vlogs</span></h1>
+<p>Motivation, education, knowledge and real-life updates — all in one place. Learn something new, stay informed and keep moving towards your goals.</p>
+<div class="btns"><a class="btn primary" href="https://youtube.com/@sanjaysuccessvlogs?si=-ZcI6QiyU3gOJntL" target="_blank" rel="noopener">▶ Subscribe on YouTube</a><a class="btn" href="#content">Explore Content ↓</a></div></div>
+</div></section>
+<section id="about"><div class="wrap about"><div class="about-box"><div class="eyebrow">Who we are</div><h2>Knowledge for everyday growth.</h2><p>Sanjay Success Vlogs is a multi-topic learning and creator platform covering competitive exam preparation, current affairs, motivation, finance, technology, daily vlogs and important developments in India and around the world.</p><p>Our goal is to make useful information easy to understand and help viewers become more aware, confident and prepared.</p></div><div class="quote">“सीखेंगे भी, जानेंगे भी और आगे भी बढ़ेंगे!”</div></div></section>
+<section id="content"><div class="wrap"><div class="section-head"><div class="eyebrow">Explore our topics</div><h2>What you’ll find here</h2><p>Useful videos, explainers and updates across learning, life and the world around us.</p></div>
+<div class="grid">
+<article class="card"><div class="icon">📚</div><h3>SSC & Government Exams</h3><p>SSC CGL, CHSL, MTS, CPO, Railway and other exam preparation, strategy, GK, GS, Maths, Reasoning and English.</p></article>
+<article class="card"><div class="icon">🌍</div><h3>Current Affairs & World</h3><p>National and international updates, important events, policies and explainers about India and the world.</p></article>
+<article class="card"><div class="icon">🧠</div><h3>GK & Knowledge</h3><p>History, geography, science, polity, amazing facts and concepts that help you understand more.</p></article>
+<article class="card"><div class="icon">🔥</div><h3>Motivation & Career</h3><p>Student motivation, success stories, discipline, career guidance and practical lessons for personal growth.</p></article>
+<article class="card"><div class="icon">💰</div><h3>Finance & Business</h3><p>Financial literacy, saving, banking, economy, business ideas and money-related awareness.</p></article>
+<article class="card"><div class="icon">🤖</div><h3>Technology & AI</h3><p>Artificial intelligence, digital tools, internet, apps, social media and technology updates.</p></article>
+<article class="card"><div class="icon">📹</div><h3>Daily Vlogs & Lifestyle</h3><p>Daily life, study routines, experiences, fitness, travel and behind-the-scenes moments.</p></article>
+<article class="card"><div class="icon">📈</div><h3>Economy & Society</h3><p>Business, development, public issues and important changes explained in an accessible way.</p></article>
+<article class="card"><div class="icon">🔬</div><h3>Science & Innovation</h3><p>Discoveries, space, inventions and interesting developments shaping the future.</p></article>
+</div></div></section>
+<section class="social" id="social"><div class="wrap"><div class="section-head"><div class="eyebrow">Stay connected</div><h2>Follow Sanjay Success Vlogs</h2><p>Choose your favourite platform and join the community.</p></div>
+<div class="social-grid">
+<article class="social-card"><img src="https://github.com/mbbsloverr87/sanjaysuccessvlogs/blob/main/ytt.jpg?raw=true" alt="YouTube" onerror="this.style.display='none'"><div><h3>YouTube</h3><p>Videos, vlogs, learning and updates.</p><a href="https://youtube.com/@sanjaysuccessvlogs?si=-ZcI6QiyU3gOJntL" target="_blank" rel="noopener">Visit channel →</a></div></article>
+<article class="social-card"><img src="https://github.com/mbbsloverr87/sanjaysuccessvlogs/blob/main/inst.jpg?raw=true" alt="Instagram" onerror="this.style.display='none'"><div><h3>Instagram</h3><p>Reels, moments and updates.</p><a href="https://www.instagram.com/sanjaysuccessvlogs" target="_blank" rel="noopener">Follow →</a></div></article>
+<article class="social-card"><img src="https://github.com/mbbsloverr87/sanjaysuccessvlogs/blob/main/snap.jpg?raw=true" alt="Snapchat" onerror="this.style.display='none'"><div><h3>Snapchat</h3><p>Quick snaps and daily moments.</p><a href="https://www.snapchat.com/add/sanjayvlogss" target="_blank" rel="noopener">Add →</a></div></article>
+<article class="social-card"><div style="height:150px;display:grid;place-items:center;font-size:4rem;background:#202a40">✈️</div><div><h3>Telegram</h3><p>Join the Telegram community.</p><a href="https://t.me/+QbTM5NkLcaMzODE1" target="_blank" rel="noopener">Join group →</a></div></article>
+<article class="social-card"><div style="height:150px;display:grid;place-items:center;font-size:4rem;background:#202a40">📘</div><div><h3>Facebook</h3><p>Connect and follow updates.</p><a href="https://www.facebook.com/share/1Fvt8ianP3/" target="_blank" rel="noopener">Visit profile →</a></div></article>
+</div></div></section>
+<section><div class="wrap"><div class="cta"><h2>Be part of the journey ❤️</h2><p>Subscribe, follow and keep learning with Sanjay Success Vlogs.</p><a class="btn" href="https://youtube.com/@sanjaysuccessvlogs?si=-ZcI6QiyU3gOJntL" target="_blank" rel="noopener">Subscribe on YouTube</a></div></div></section>
+</main>
+<footer><div class="wrap foot"><div><strong>SANJAY SUCCESS VLOGS</strong><br>Learn • Grow • Succeed</div><div class="smalllinks"><a href="#home">Home</a><a href="#content">Topics</a><a href="#social">Social Media</a><a href="mailto:">Contact</a></div><div>© <span id="year"></span> Sanjay Success Vlogs</div></div></footer>
+<script>
+document.getElementById('year').textContent=new Date().getFullYear();
+const menuBtn=document.getElementById('menuBtn'), nav=document.getElementById('navLinks');
+menuBtn.addEventListener('click',()=>nav.classList.toggle('open'));
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
+
+const authScreen=document.getElementById('authScreen');
+const signInTab=document.getElementById('signInTab');
+const signUpTab=document.getElementById('signUpTab');
+const authTitle=document.getElementById('authTitle');
+const authSub=document.getElementById('authSub');
+const authSubmit=document.getElementById('authSubmit');
+const confirmWrap=document.getElementById('confirmWrap');
+const authForm=document.getElementById('authForm');
+const authMessage=document.getElementById('authMessage');
+let authMode='signin';
+document.getElementById('authYear').textContent=new Date().getFullYear();
+function setAuthMode(mode){
+  authMode=mode; authMessage.textContent='';
+  const signup=mode==='signup';
+  signInTab.classList.toggle('active',!signup); signUpTab.classList.toggle('active',signup);
+  authTitle.textContent=signup?'Create Your Account':'Welcome Back!';
+  authSub.textContent=signup?'Sign up with your mobile number and create a password.':'Sign in with your mobile number and password.';
+  authSubmit.textContent=signup?'Create Account':'Sign In';
+  confirmWrap.style.display=signup?'block':'none';
+  document.getElementById('confirmPassword').required=signup;
+}
+signInTab.addEventListener('click',()=>setAuthMode('signin'));
+signUpTab.addEventListener('click',()=>setAuthMode('signup'));
+authForm.addEventListener('submit',e=>{
+  e.preventDefault();
+  const mobile=document.getElementById('mobile').value.trim();
+  const password=document.getElementById('password').value;
+  if(!/^[6-9]\d{9}$/.test(mobile)){authMessage.textContent='Please enter a valid 10-digit Indian mobile number.';return;}
+  if(password.length<6){authMessage.textContent='Password must be at least 6 characters.';return;}
+  if(authMode==='signup' && password!==document.getElementById('confirmPassword').value){authMessage.textContent='Passwords do not match.';return;}
+  authMessage.textContent='The form is ready. To activate real sign-up/sign-in, connect a secure authentication service and mobile OTP verification.';
+});
+
+</script>
+</body></html>
