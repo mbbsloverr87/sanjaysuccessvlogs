@@ -29,7 +29,7 @@ footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-s
 .auth-tabs{display:grid;grid-template-columns:1fr 1fr;background:#0c1427;padding:5px;border-radius:12px;gap:5px}.auth-tab{border:0;background:transparent;color:var(--muted);padding:11px;border-radius:9px;font-weight:800;cursor:pointer}.auth-tab.active{background:var(--red);color:white}
 .auth-card h1{font-size:1.75rem;margin:22px 0 2px}.auth-sub{color:var(--muted);margin:0 0 20px;font-size:.94rem}
 .auth-card label{display:block;font-weight:750;font-size:.88rem;margin:14px 0 7px}.auth-card input{width:100%;border:1px solid var(--line);border-radius:11px;background:#0b1325;color:white;padding:13px 14px;font:inherit;outline:none}.auth-card input:focus{border-color:var(--gold)}
-.mobile-field{display:flex;align-items:center;background:#0b1325;border:1px solid var(--line);border-radius:11px;padding-left:13px}.mobile-field span{color:var(--gold);font-weight:800}.mobile-field input{border:0;background:transparent}.auth-submit{width:100%;border:0;border-radius:11px;padding:14px;margin-top:20px;background:var(--red);color:white;font:inherit;font-weight:900;cursor:pointer}.auth-message{min-height:20px;color:var(--gold);font-size:.88rem;margin:12px 0 0}.auth-note{color:#9eabc3;font-size:.75rem;line-height:1.5;margin:18px 0 0}.auth-foot{color:#8e9bb4;font-size:.8rem;margin-top:18px}.hidden-field{display:none}
+.mobile-field{display:flex;align-items:center;background:#0b1325;border:1px solid var(--line);border-radius:11px;padding-left:13px}.mobile-field span{color:var(--gold);font-weight:800}.mobile-field input{border:0;background:transparent}.auth-submit{width:100%;border:0;border-radius:11px;padding:14px;margin-top:20px;background:var(--red);color:white;font:inherit;font-weight:900;cursor:pointer}.auth-message{min-height:20px;color:var(--gold);font-size:.88rem;margin:12px 0 0}.auth-note{color:#9eabc3;font-size:.75rem;line-height:1.5;margin:18px 0 0}.auth-foot{color:#8e9bb4;font-size:.8rem;margin-top:18px}.hidden-field{display:none}.auth-secondary{width:100%;border:1px solid var(--line);border-radius:11px;padding:12px;margin-top:10px;background:transparent;color:var(--muted);font:inherit;font-weight:750;cursor:pointer}#recaptcha-container{margin-top:14px;display:flex;justify-content:center;overflow:hidden}
 @media(max-width:480px){.auth-card{padding:20px}.auth-card h1{font-size:1.5rem}}
 
 </style>
@@ -41,25 +41,21 @@ footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-s
     <div class="auth-brand">SANJAY <span>SUCCESS</span> VLOGS</div>
     <p class="auth-tag">LEARN • GROW • SUCCEED</p>
     <div class="auth-card">
-      <div class="auth-tabs">
-        <button type="button" class="auth-tab active" id="signInTab">Sign In</button>
-        <button type="button" class="auth-tab" id="signUpTab">Sign Up</button>
-      </div>
-      <h1 id="authTitle">Welcome Back!</h1>
-      <p class="auth-sub" id="authSub">Sign in with your mobile number and password.</p>
-      <form id="authForm">
+      <h1 id="authTitle">Welcome!</h1>
+      <p class="auth-sub" id="authSub">Enter your mobile number. We’ll send you a one-time password (OTP).</p>
+      <form id="phoneForm">
         <label for="mobile">Mobile Number</label>
-        <div class="mobile-field"><span>+91</span><input id="mobile" type="tel" inputmode="numeric" maxlength="10" placeholder="Enter 10-digit mobile number" required></div>
-        <label for="password">Password</label>
-        <input id="password" type="password" minlength="6" placeholder="Enter password (minimum 6 characters)" required>
-        <div id="confirmWrap" class="hidden-field">
-          <label for="confirmPassword">Confirm Password</label>
-          <input id="confirmPassword" type="password" minlength="6" placeholder="Re-enter password">
+        <div class="mobile-field"><span>+91</span><input id="mobile" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel-national" placeholder="10-digit mobile number" required></div>
+        <div id="otpWrap" class="hidden-field">
+          <label for="otp">Verification OTP</label>
+          <input id="otp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="Enter 6-digit OTP">
         </div>
-        <button class="auth-submit" type="submit" id="authSubmit">Sign In</button>
-        <p class="auth-message" id="authMessage" role="status"></p>
+        <div id="recaptcha-container"></div>
+        <button class="auth-submit" type="submit" id="authSubmit">Send OTP</button>
+        <button class="auth-secondary hidden-field" type="button" id="changeNumber">Change mobile number</button>
+        <p class="auth-message" id="authMessage" role="status" aria-live="polite"></p>
       </form>
-      <p class="auth-note">Demo interface: secure account creation and sign-in need an authentication backend (such as Firebase) and mobile verification. This page does not save or transmit your password.</p>
+      <p class="auth-note">By continuing, you agree to receive an SMS verification code. Your phone number is processed by Firebase Authentication for sign-in and abuse prevention. Standard SMS charges may apply.</p>
     </div>
     <p class="auth-foot">© <span id="authYear"></span> Sanjay Success Vlogs</p>
   </div>
@@ -107,38 +103,193 @@ const menuBtn=document.getElementById('menuBtn'), nav=document.getElementById('n
 menuBtn.addEventListener('click',()=>nav.classList.toggle('open'));
 nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
 
-const authScreen=document.getElementById('authScreen');
-const signInTab=document.getElementById('signInTab');
-const signUpTab=document.getElementById('signUpTab');
-const authTitle=document.getElementById('authTitle');
-const authSub=document.getElementById('authSub');
-const authSubmit=document.getElementById('authSubmit');
-const confirmWrap=document.getElementById('confirmWrap');
-const authForm=document.getElementById('authForm');
-const authMessage=document.getElementById('authMessage');
-let authMode='signin';
-document.getElementById('authYear').textContent=new Date().getFullYear();
-function setAuthMode(mode){
-  authMode=mode; authMessage.textContent='';
-  const signup=mode==='signup';
-  signInTab.classList.toggle('active',!signup); signUpTab.classList.toggle('active',signup);
-  authTitle.textContent=signup?'Create Your Account':'Welcome Back!';
-  authSub.textContent=signup?'Sign up with your mobile number and create a password.':'Sign in with your mobile number and password.';
-  authSubmit.textContent=signup?'Create Account':'Sign In';
-  confirmWrap.style.display=signup?'block':'none';
-  document.getElementById('confirmPassword').required=signup;
-}
-signInTab.addEventListener('click',()=>setAuthMode('signin'));
-signUpTab.addEventListener('click',()=>setAuthMode('signup'));
-authForm.addEventListener('submit',e=>{
-  e.preventDefault();
-  const mobile=document.getElementById('mobile').value.trim();
-  const password=document.getElementById('password').value;
-  if(!/^[6-9]\d{9}$/.test(mobile)){authMessage.textContent='Please enter a valid 10-digit Indian mobile number.';return;}
-  if(password.length<6){authMessage.textContent='Password must be at least 6 characters.';return;}
-  if(authMode==='signup' && password!==document.getElementById('confirmPassword').value){authMessage.textContent='Passwords do not match.';return;}
-  authMessage.textContent='The form is ready. To activate real sign-up/sign-in, connect a secure authentication service and mobile OTP verification.';
+
+// 1) Create a Firebase project and paste your Web App config below.
+const firebaseConfig = {
+  apiKey: "AIzaSyB0ASRqw1nlcBma7g4TYFwXxXtZbtnN4zM",
+  authDomain: "sanjay-success-vlogs.firebaseapp.com",
+  projectId: "sanjay-success-vlogs",
+  storageBucket: "sanjay-success-vlogs.firebasestorage.app",
+  messagingSenderId: "608354569762",
+  appId: "1:608354569762:web:996fde90aa9c29fb0b047b",
+  measurementId: "G-J7QGVZQ4T5"
+};
+
+// Firebase Authentication (modular Web SDK).
+import("https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js").then(async (appSdk) => {
+  const authSdk = await import("https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js");
+  const { initializeApp, getApps } = appSdk;
+  const { getAuth, RecaptchaVerifier, signInWithPhoneNumber, onAuthStateChanged, signOut } = authSdk;
+
+  const authScreen = document.getElementById("authScreen");
+  const phoneForm = document.getElementById("phoneForm");
+  const mobileInput = document.getElementById("mobile");
+  const otpInput = document.getElementById("otp");
+  const otpWrap = document.getElementById("otpWrap");
+  const authTitle = document.getElementById("authTitle");
+  const authSub = document.getElementById("authSub");
+  const authSubmit = document.getElementById("authSubmit");
+  const authMessage = document.getElementById("authMessage");
+  const changeNumber = document.getElementById("changeNumber");
+  let confirmationResult = null;
+  let recaptchaVerifier = null;
+  let otpSent = false;
+
+  document.getElementById("authYear").textContent = new Date().getFullYear();
+
+  const configReady = firebaseConfig.apiKey.startsWith("AIza") &&
+    !firebaseConfig.projectId.startsWith("PASTE_") &&
+    !firebaseConfig.appId.startsWith("PASTE_");
+
+  if (!configReady) {
+    authMessage.textContent = "Firebase setup pending: add your Firebase Web App config in index.html. Follow the setup guide included with this website.";
+    authSubmit.disabled = true;
+    authSubmit.style.opacity = ".55";
+    return;
+  }
+
+  const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  auth.languageCode = "en";
+
+  function setMessage(message, isError = false) {
+    authMessage.textContent = message;
+    authMessage.style.color = isError ? "#ff9aaa" : "var(--gold)";
+  }
+
+  function resetRecaptcha() {
+    if (recaptchaVerifier) {
+      try { recaptchaVerifier.clear(); } catch (_) {}
+      recaptchaVerifier = null;
+    }
+  }
+
+  function createRecaptcha() {
+    resetRecaptcha();
+    recaptchaVerifier = new RecaptchaVerifier(auth, "recaptcha-container", {
+      size: "normal",
+      callback: () => setMessage("Verification complete. You can request your OTP."),
+      "expired-callback": () => setMessage("reCAPTCHA expired. Please verify again.", true)
+    });
+    return recaptchaVerifier.render();
+  }
+
+  async function sendOtp() {
+    const digits = mobileInput.value.replace(/\D/g, "");
+    if (!/^[6-9]\d{9}$/.test(digits)) {
+      setMessage("Enter a valid 10-digit Indian mobile number.", true);
+      return;
+    }
+    authSubmit.disabled = true;
+    authSubmit.textContent = "Sending OTP…";
+    try {
+      if (!recaptchaVerifier) await createRecaptcha();
+      confirmationResult = await signInWithPhoneNumber(auth, "+91" + digits, recaptchaVerifier);
+      otpSent = true;
+      otpWrap.style.display = "block";
+      mobileInput.readOnly = true;
+      authTitle.textContent = "Verify your number";
+      authSub.textContent = "Enter the 6-digit code sent to +91 " + digits + ".";
+      authSubmit.textContent = "Verify & Sign In";
+      changeNumber.style.display = "block";
+      setMessage("OTP sent successfully. Check your SMS.");
+      otpInput.focus();
+    } catch (error) {
+      resetRecaptcha();
+      setMessage(firebaseErrorMessage(error), true);
+      try { await createRecaptcha(); } catch (_) {}
+      authSubmit.textContent = "Send OTP";
+    } finally {
+      authSubmit.disabled = false;
+    }
+  }
+
+  function firebaseErrorMessage(error) {
+    const code = error && error.code ? error.code : "";
+    const messages = {
+      "auth/invalid-phone-number": "The mobile number is invalid. Check and try again.",
+      "auth/too-many-requests": "Too many attempts. Please wait and try later.",
+      "auth/quota-exceeded": "Firebase SMS quota has been reached. Try later.",
+      "auth/captcha-check-failed": "reCAPTCHA verification failed. Please try again.",
+      "auth/operation-not-allowed": "Phone sign-in is not enabled in Firebase Console.",
+      "auth/invalid-verification-code": "Incorrect OTP. Please check the code.",
+      "auth/code-expired": "OTP expired. Request a new code."
+    };
+    return messages[code] || ("Authentication failed: " + (error.message || code || "Please try again."));
+  }
+
+  async function verifyOtp() {
+    const code = otpInput.value.trim();
+    if (!/^\d{6}$/.test(code)) {
+      setMessage("Enter the 6-digit OTP.", true);
+      return;
+    }
+    authSubmit.disabled = true;
+    authSubmit.textContent = "Verifying…";
+    try {
+      await confirmationResult.confirm(code);
+      setMessage("Phone number verified. Welcome!");
+    } catch (error) {
+      setMessage(firebaseErrorMessage(error), true);
+    } finally {
+      authSubmit.disabled = false;
+      authSubmit.textContent = "Verify & Sign In";
+    }
+  }
+
+  phoneForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (otpSent) await verifyOtp();
+    else await sendOtp();
+  });
+
+  changeNumber.addEventListener("click", async () => {
+    otpSent = false;
+    confirmationResult = null;
+    otpWrap.style.display = "none";
+    mobileInput.readOnly = false;
+    otpInput.value = "";
+    authTitle.textContent = "Welcome!";
+    authSub.textContent = "Enter your mobile number. We’ll send you a one-time password (OTP).";
+    authSubmit.textContent = "Send OTP";
+    changeNumber.style.display = "none";
+    setMessage("");
+    try { await createRecaptcha(); } catch (error) { setMessage(firebaseErrorMessage(error), true); }
+  });
+
+  onAuthStateChanged(auth, (user) => {
+    if (user) {
+      authScreen.style.display = "none";
+      // Optional signed-in status; sign-out control is added to the site header.
+      let account = document.getElementById("accountStatus");
+      if (!account) {
+        account = document.createElement("button");
+        account.id = "accountStatus";
+        account.className = "btn";
+        account.type = "button";
+        account.style.cursor = "pointer";
+        document.querySelector(".nav").appendChild(account);
+      }
+      account.textContent = "Sign Out";
+      account.onclick = async () => {
+        await signOut(auth);
+        authScreen.style.display = "grid";
+        setMessage("You have signed out.");
+      };
+    } else {
+      authScreen.style.display = "grid";
+      const account = document.getElementById("accountStatus");
+      if (account) account.remove();
+    }
+  });
+
+  try { await createRecaptcha(); } catch (error) { setMessage(firebaseErrorMessage(error), true); }
+}).catch((error) => {
+  const message = document.getElementById("authMessage");
+  if (message) message.textContent = "Could not load Firebase SDK. Check your internet connection and try again.";
+  console.error(error);
 });
+
 
 </script>
 </body></html>
